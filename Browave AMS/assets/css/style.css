@@ -1,0 +1,454 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:#fff;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:8px 14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:13px;
+    line-height:1.3;
+    transition: background-color .2s ease, transform .1s ease, box-shadow .2s ease;
+    min-height:36px;
+    box-shadow:0 1px 2px rgba(15,23,42,.08);
+}
+
+.btn-primary{
+    background:#2563eb;
+    color:#fff;
+}
+
+.btn-secondary{
+    background:#6b7280;
+    color:#fff;
+}
+
+.btn-success{
+    background:#22c55e;
+    color:#fff;
+}
+
+.btn-warning{
+    background:#f59e0b;
+    color:#fff;
+}
+
+.btn-danger{
+    background:#ef4444;
+    color:#fff;
+}
+
+.action-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.btn:hover,
+.btn:focus{
+    opacity:0.95;
+    transform:translateY(-1px);
+}
+
+.action-group{
+    display:inline-flex;
+    gap:8px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.action-group .btn{
+    display:inline-block;
+}
+
+.status-pill{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+    color:#fff;
+    min-width:85px;
+    text-align:center;
+}
+
+.status-active{
+    background:#5adf5a;
+}
+
+.status-inactive{
+    background:#9ca3af;
+}
+
+.status-pending{
+    background:#f59e0b;
+}
+
+.status-checked-in{
+    background:#10b981;
+}
+
+.status-checked-out{
+    background:#6b7280;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.text-center{
+    text-align:center;
+}
+
+/* Sidebar */
+
+body{
+    margin:0;
+    background:#f5f7fa;
+    font-family:Arial, sans-serif;
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    grid-template-rows:auto 1fr;
+    min-height:100vh;
+}
+
+.sidebar{
+    grid-column:1 / 2;
+    grid-row:1 / 3;
+    width:250px;
+    min-height:100vh;
+    background:#1f2937;
+    color:white;
+    transition: width .25s ease;
+    overflow:hidden;
+}
+
+body.sidebar-collapsed .layout{
+    grid-template-columns:70px 1fr;
+}
+
+body.sidebar-collapsed .sidebar{
+    width:70px;
+}
+
+/* Fully hide sidebar when clicked*/
+body.sidebar-hidden .layout{
+    grid-template-columns:0 1fr;
+}
+
+body.sidebar-hidden .sidebar{
+    display:none;
+    width:0;
+}
+
+/* Smoothly hide sidebar content when collapsed */
+.sidebar .logo h2,
+.sidebar .logo small,
+.sidebar details > ul{
+    transition:opacity .18s ease, transform .18s ease;
+}
+
+body.sidebar-collapsed .sidebar .logo h2,
+body.sidebar-collapsed .sidebar .logo small,
+body.sidebar-collapsed .sidebar details > ul{
+    opacity:0;
+    transform:translateX(-6px);
+    pointer-events:none;
+}
+
+/* Toggle button in header */
+.top-header .sidebar-toggle{
+    appearance:none;
+    border:none;
+    background:transparent;
+    color:#4b5563;
+    cursor:pointer;
+    margin-right:12px;
+    padding:10px 12px;
+    border-radius:8px;
+    transition: all .25s ease;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+    outline:none;
+}
+
+.top-header .sidebar-toggle:hover{
+    background:#f0f1f3;
+    color:#1f2937;
+}
+
+.top-header .sidebar-toggle:active{
+    background:#e5e7eb;
+}
+
+.top-header .sidebar-toggle:focus{
+    outline:none;
+}
+
+/* Icon styling */
+.top-header .sidebar-toggle svg{
+    display:block;
+    transition: transform .25s ease, color .25s ease;
+}
+
+.top-header .sidebar-toggle:hover svg{
+    transform: scale(1.1);
+}
+
+.top-header .sidebar-toggle:active svg{
+    transform: scale(0.95);
+}
+
+/* Disable hover effect when sidebar is collapsed or hidden */
+body.sidebar-collapsed .top-header .sidebar-toggle:hover svg,
+body.sidebar-hidden .top-header .sidebar-toggle:hover svg{
+    transform: scale(1);
+}
+
+body.sidebar-collapsed .top-header .sidebar-toggle:active svg,
+body.sidebar-hidden .top-header .sidebar-toggle:active svg{
+    transform: scale(1);
+}
+
+.content{
+    grid-column:2 / 3;
+    grid-row:2 / 3;
+    flex:1;
+    padding:20px;
+}
+
+.logo{
+    padding:20px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.sidebar ul li{
+    margin:0;
+}
+
+.sidebar ul li a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+}
+
+.sidebar ul li:hover{
+    background:#374151;
+}
+
+.logout-link,
+.logout-link .nav-label,
+.logout-link .nav-icon,
+.logout-link svg{
+    color:#f87171 !important;
+}
+
+/* Keep icons visible when collapsed */
+.nav-icon{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; color:inherit; flex:0 0 20px }
+.nav-label{ transition:opacity .15s ease, width .15s ease; }
+body.sidebar-collapsed .nav-label{ opacity:0; width:0; margin:0; overflow:hidden }
+body.sidebar-collapsed .sidebar ul li a{ justify-content:center; padding:12px }
+
+/* Header */
+
+.top-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+    padding:18px 20px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(15,23,42,.06);
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    width:100%;
+}
+.top-header-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.top-header-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.top-header-title{
+    font-size:18px;
+    font-weight:700;
+    color:#111827;
+    margin:0;
+}
+.top-header-subtitle{
+    font-size:14px;
+    color:#6b7280;
+}
+.top-header-right{
+    font-size:14px;
+    color:#374151;
+}
+.top-header-right strong{
+    color:#111827;
+}
+
+/* Adjust header spacing when sidebar is collapsed or hidden */
+body.sidebar-collapsed .top-header{
+    padding-left:12px;
+}
+body.sidebar-collapsed .top-header-left{ gap:8px }
+body.sidebar-collapsed .top-header-subtitle{ display:none }
+
+body.sidebar-hidden .top-header{ padding-left:20px }
+body.sidebar-hidden .top-header-subtitle{ display:none }
+
+.sidebar ul li.active{
+    background:#2563eb;
+}
+
+.sidebar ul li.active a{
+    font-weight:bold;
+}
+
+/* Reports dropdown in sidebar (details/summary) */
+.sidebar details{
+    color:white;
+}
+.sidebar summary{
+    list-style:none;
+    padding:15px 20px;
+    cursor:pointer;
+    outline:none;
+}
+.sidebar summary::-webkit-details-marker{display:none}
+.sidebar summary:before{
+    content:'\25B6';
+    display:inline-block;
+    margin-right:8px;
+    transform:rotate(0);
+    transition:transform .15s ease;
+}
+.sidebar details[open] summary:before{transform:rotate(90deg)}
+.sidebar details[open] > summary, .sidebar summary:hover{background:#374151}
+.sidebar details ul{list-style:none;padding:0;margin:0}
+.sidebar details ul li a{padding:12px 36px;display:block;color:#fff;text-decoration:none}
+.sidebar details ul li a:hover{background:#475569}
+
+/* Minimalist table styles */
+.card table{
+    width:100%;
+    border-collapse:collapse;
+}
+.card th, .card td{
+    text-align:left;
+    padding:10px 12px;
+    border-bottom:1px solid #eef2f7;
+    font-size:14px;
+}
+.card th{
+    color:#374151;
+    font-weight:600;
+    background:transparent;
+}
+.card tr:hover td{
+    background:#f8fafc;
+}
+.card td a:not(.btn){
+    color:#2563eb;
+    text-decoration:none;
+}
+
+.card td a:not(.btn):hover,
+.card td a:not(.btn):focus{
+    text-decoration:underline;
+}
+
+.small-muted{color:#6b7280;font-size:13px}
+
+/* dashboard styles */
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.stat-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.stat-card h3{
+    font-size:28px;
+    margin:0;
+    color:#2563eb;
+}
+
+.stat-card p{
+    margin:5px 0 0;
+    color:#666;
+}
+
+#clock{
+    font-weight:bold;
+    color:#444;
+    margin-top:10px;
+}

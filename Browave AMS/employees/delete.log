@@ -1,0 +1,6 @@
+2026-06-07 07:59:19 | DELETE_ATTEMPT | method=POST | id=4 | referer=http://localhost:3000/employees/list.php
+2026-06-07 08:00:10 | DELETE_ATTEMPT | method=POST | id=8 | referer=http://localhost:3000/employees/list.php
+2026-06-07 08:00:14 | DELETE_ATTEMPT | method=POST | id=9 | referer=http://localhost:3000/employees/list.php
+2026-06-07 08:10:23 | DELETE_ATTEMPT | method=POST | id=11 | referer=http://localhost:3000/employees/list.php
+2026-06-07 08:24:13 | DELETE_ATTEMPT | method=POST | id=10 | referer=http://localhost:3000/employees/list.php
+2026-06-07 08:24:18 | DELETE_ATTEMPT | method=POST | id=12 | referer=http://localhost:3000/employees/list.php
